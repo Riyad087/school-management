@@ -1,0 +1,5 @@
+import { FiBell, FiChevronDown, FiLogOut, FiMenu, FiSearch } from 'react-icons/fi'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+function Navbar({ title, openMenu }) { const { user, logout } = useAuth(); const navigate = useNavigate(); const signOut = () => { logout(); navigate('/login') }; return <header><div className="title"><button className="d-lg-none" onClick={openMenu}><FiMenu /></button><div><small>Administration / {title}</small><h1>{title}</h1></div></div><div className="actions"><label className="d-none d-md-flex"><FiSearch /><input placeholder="Search school records..." /></label><button><FiBell /></button><button className="profile"><i>{user?.name?.slice(0, 2).toUpperCase() || 'SA'}</i><span className="d-none d-sm-grid"><b>{user?.name || 'Super Admin'}</b><small>{user?.role || 'super_admin'}</small></span><FiChevronDown /></button><button className="logout-button" onClick={signOut} title="Logout"><FiLogOut /></button></div></header> }
+export default Navbar
