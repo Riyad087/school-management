@@ -6,8 +6,15 @@ const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
+  config.headers = config.headers || {}
   const token = localStorage.getItem('school_auth_token')
   if (token) config.headers.Authorization = `Bearer ${token}`
+  // Let the browser add the multipart boundary. Setting this header manually
+  // can cause Multer to receive an empty body/file in some browsers.
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+    delete config.headers['Content-Type']
+    delete config.headers['content-type']
+  }
   return config
 })
 

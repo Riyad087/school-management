@@ -1,0 +1,9 @@
+.academic-manager .academic-stat { background: #fff; border: 1px solid #e7ebf0; border-radius: 10px; padding: 1rem 1.1rem; box-shadow: 0 3px 14px rgba(25, 45, 75, .05); }
+.academic-stat span { display: block; color: #6b7785; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.academic-stat strong { display: block; color: #172235; font-size: 1.5rem; margin-top: .2rem; }
+.academic-form-drawer { position: fixed; inset: 0; z-index: 1040; pointer-events: none; visibility: hidden; }
+.academic-form-drawer.is-open { pointer-events: auto; visibility: visible; }
+.academic-form-drawer::before { content: ''; position: absolute; inset: 0; background: rgba(12, 26, 46, .35); }
+.academic-form-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(560px, 100%); overflow-y: auto; background: #fff; padding: 1.5rem; box-shadow: -10px 0 30px rgba(12, 26, 46, .15); transform: translateX(100%); transition: transform .2s ease; }
+.academic-form-drawer.is-open .academic-form-panel { transform: translateX(0); }
+@media (max-width: 575.98px) { .academic-form-panel { padding: 1rem; } }
